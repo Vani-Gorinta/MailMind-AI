@@ -408,7 +408,7 @@ with st.sidebar:
 
     model = st.text_input(
         "Ollama model",
-        value="llama3.2",
+        value="llama3.2:1b",
         key="ollama_model"
     )
 

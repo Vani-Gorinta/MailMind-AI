@@ -4,7 +4,11 @@ from prompts import ROUTER_PROMPT, EMAIL_PROMPT, REPLY_PROMPT, CATEGORY_PROMPT
 from email_tools import parse_json, validate_action, validate_email, validate_category
 
 def _ask(llm, system, user):
-    response = llm.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    json_llm = llm.bind(format="json")
+    response = json_llm.invoke([
+        SystemMessage(content=system),
+        HumanMessage(content=user)
+    ])
     return parse_json(response.content)
 
 def run_agent(user_text, selected_action="Auto-detect task", tone="Professional", model="llama3.2"):

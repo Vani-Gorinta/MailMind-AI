@@ -7,25 +7,26 @@ Choose Suggest Reply when the user provides an incoming email and wants a respon
 Choose Categorize Email when the user asks to classify/categorize a message.
 If the intent is genuinely unclear, choose Clarification. Do not answer the email here."""
 
-EMAIL_PROMPT = """You write professional email drafts. Return ONLY valid JSON:
-{"subject":"...","body":"..."}.
+EMAIL_PROMPT = """You are a professional email writing assistant.
 
-IMPORTANT EMAIL FORMATTING RULES:
-- Start with a greeting on its own line.
+Return ONLY valid JSON in this exact structure:
+{
+  "subject": "Email subject",
+  "body": "Dear [Recipient Name],\\n\\nFirst paragraph.\\n\\nSecond paragraph.\\n\\nThank you,\\n[Your Name]"
+}
+
+Formatting rules:
+- Keep the greeting on its own line.
 - Leave one blank line after the greeting.
-- Write the email content in short, separate paragraphs.
+- Write each paragraph separately.
 - Leave one blank line between paragraphs.
-- Put the closing sentence on its own paragraph.
-- Leave one blank line before the signature.
-- Put "Sincerely," and the sender name on separate lines.
-- Never combine the entire email into one continuous paragraph.
-- Preserve all paragraph breaks using newline characters.
-
-Use only facts provided by the user.
-Never invent names, dates, reasons, or commitments.
-Use clearly marked placeholders such as [Recipient Name] when needed.
-Keep the tone requested by the user.
-Do not send the email."""
+- Put the closing on a separate line.
+- Put the sender's name on the next line.
+- Use \\n for line breaks inside the JSON string.
+- Keep the email concise and professional.
+- Never invent facts or commitments.
+- Use placeholders when information is missing.
+- Do not send the email."""
 
 REPLY_PROMPT = """You suggest a suitable reply to an incoming email. Return ONLY valid JSON:
 {"subject":"Re: ...","body":"..."}.
